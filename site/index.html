@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8B4A3F">
+  <title>妈妈生日送礼 · 人设小问卷</title>
+  <style>
+    :root {
+      --bg: #FBF5F0;
+      --paper: #FFFDFB;
+      --primary: #8B4A3F;
+      --primary-dark: #6F352B;
+      --accent: #C77A6B;
+      --accent-soft: #F7DDD4;
+      --accent-pale: #FDF4F0;
+      --text: #3A2925;
+      --text-soft: #5B443C;
+      --muted: #8A746C;
+      --muted-light: #B7A29A;
+      --border: #EADAD2;
+      --border-light: #F4E9E3;
+      --shadow: 0 12px 30px rgba(111, 53, 43, 0.055);
+      --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      background:
+        radial-gradient(900px 520px at 92% -8%, rgba(247, 221, 212, 0.9), transparent 62%),
+        radial-gradient(760px 520px at -18% 36%, rgba(238, 223, 212, 0.72), transparent 58%),
+        var(--bg);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    button, input, textarea { font: inherit; }
+
+    button { -webkit-tap-highlight-color: transparent; }
+
+    [hidden] { display: none !important; }
+
+    .page {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 20px 16px 140px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 4px 2px 0; }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border: 1px solid rgba(234, 218, 210, 0.95);
+      border-radius: 999px;
+      background: rgba(255, 253, 251, 0.82);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(199, 122, 107, 0.16);
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 4px;
+      min-height: 44px;
+      font-size: 12.5px;
+      text-decoration: underline;
+      text-decoration-color: rgba(138, 116, 108, 0.45);
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { color: var(--primary); }
+
+    .hero h1 {
+      margin: 18px 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(31px, 7.4vw, 43px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #382722;
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .lead {
+      margin: 0;
+      max-width: 37em;
+      color: #6F5951;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 15px;
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .progress-card {
+      margin-top: 20px;
+      padding: 13px 16px 14px;
+      border: 1px solid rgba(234, 218, 210, 0.9);
+      border-radius: 18px;
+      background: rgba(255, 253, 251, 0.72);
+      box-shadow: 0 6px 20px rgba(111, 53, 43, 0.035);
+      backdrop-filter: blur(8px);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .progress-top strong {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-top strong.is-complete { color: #477D5C; }
+
+    .progress-track {
+      height: 8px;
+      margin-top: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #F0E1DA;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #D98F7E, #8B4A3F);
+      transition: width 0.35s ease;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      margin-top: 16px;
+      padding: 20px 18px 6px;
+      border: 1px solid rgba(234, 218, 210, 0.86);
+      border-radius: 24px;
+      background: rgba(255, 253, 251, 0.94);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 4px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .section-no {
+      min-width: 24px;
+      margin-top: 2px;
+      color: #B46757;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: #382722;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .section-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 14px 0 2px;
+      padding: 10px 12px;
+      border: 1px dashed #E5C6A6;
+      border-radius: 14px;
+      background: #FFF6EA;
+      color: #8A5D3D;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .section-note svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      margin-top: 2px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .question {
+      padding: 15px 0 17px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .question:last-child { border-bottom: 0; }
+
+    .q-head { margin-bottom: 10px; }
+
+    .q-title {
+      display: block;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .q-hint {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.58;
+    }
+
+    /* ---------- Chips ---------- */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 12px 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--text-soft);
+      font-size: 13.5px;
+      line-height: 1.25;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: #D9B8AD;
+      background: #FFF8F4;
+    }
+
+    .chip:active { transform: scale(0.985); }
+
+    .chip:focus-within {
+      outline: 2px solid rgba(199, 122, 107, 0.35);
+      outline-offset: 2px;
+    }
+
+    .chip input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      border: 1.5px solid #D5B9AF;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chip input[type="checkbox"] + .chip-mark { border-radius: 6px; }
+
+    .chip.is-checked {
+      border-color: var(--accent);
+      background: var(--accent-pale);
+      color: var(--primary-dark);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(199, 122, 107, 0.2), 0 3px 10px rgba(139, 74, 63, 0.055);
+    }
+
+    .chip.is-checked .chip-mark {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .chip.is-checked input[type="checkbox"] + .chip-mark::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    .chip.is-checked input[type="radio"] + .chip-mark::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    /* Keep visual state consistent even if JS is delayed. */
+    .chip:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-pale);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .chip:has(input:checked) .chip-mark {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    /* ---------- Inputs ---------- */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field + .field { margin-top: 12px; }
+
+    .field-label {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      background: var(--paper);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .text-input::placeholder { color: var(--muted-light); }
+
+    .text-input:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(199, 122, 107, 0.14);
+    }
+
+    textarea.text-input {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .other-input { margin-top: 10px; }
+
+    .input-wrap { position: relative; }
+
+    .input-wrap .text-input { padding-right: 42px; }
+
+    .input-unit {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9B837A;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .sub-group + .sub-group { margin-top: 13px; }
+
+    .sub-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .field .chips + .text-input { margin-top: 12px; }
+
+    /* ---------- Option cards ---------- */
+    .option-cards {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--paper);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .option-card:hover {
+      border-color: #D9B8AD;
+      background: #FFF9F6;
+    }
+
+    .option-card:active { transform: scale(0.995); }
+
+    .option-card:focus-within {
+      outline: 2px solid rgba(199, 122, 107, 0.35);
+      outline-offset: 2px;
+    }
+
+    .option-card input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-letter {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 9px;
+      background: #F8ECE7;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .option-body { flex: 1; min-width: 0; }
+
+    .option-title {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .option-desc {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .option-check {
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      margin-top: 3px;
+      border: 1.5px solid #D5B9AF;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .option-card.is-checked {
+      border-color: var(--accent);
+      background: var(--accent-pale);
+      box-shadow: 0 0 0 1px rgba(199, 122, 107, 0.2);
+    }
+
+    .option-card.is-checked .option-letter {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .option-card.is-checked .option-check {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-card.is-checked .option-check::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    /* ---------- Date ---------- */
+    .date-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .date-row .text-input { flex: 1 1 190px; }
+
+    .date-countdown {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #F8F1ED;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .date-countdown.is-active {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* ---------- Footer / sticky ---------- */
+    .bottom-note {
+      margin: 18px 0 0;
+      padding: 0 10px;
+      color: #A18A82;
+      font-size: 12px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(251, 245, 240, 0.98) 55%, rgba(251, 245, 240, 0));
+      pointer-events: none;
+    }
+
+    .sticky-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: min(100%, 728px);
+      margin: 0 auto;
+      padding: 10px 12px 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 30px rgba(111, 53, 43, 0.14);
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+    }
+
+    .sticky-progress {
+      flex: 1;
+      min-width: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .sticky-progress strong {
+      display: block;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .primary-btn {
+      appearance: none;
+      border: 0;
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(139, 74, 63, 0.22);
+    }
+
+    .primary-btn:hover { background: #7A3E34; }
+    .primary-btn:active { transform: translateY(1px) scale(0.99); }
+
+    .primary-btn:focus-visible,
+    .secondary-btn:focus-visible {
+      outline: 3px solid rgba(139, 74, 63, 0.25);
+      outline-offset: 2px;
+    }
+
+    .primary-btn:disabled {
+      background: #C9B6AF;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .primary-btn.is-copied { background: #4E8463; }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-soft);
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--accent);
+      color: var(--primary);
+      background: #FFF9F6;
+    }
+
+    /* ---------- Modal ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: end center;
+      background: rgba(47, 37, 34, 0.45);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal.is-open { opacity: 1; }
+
+    .modal-panel {
+      width: min(100%, 620px);
+      max-height: 90vh;
+      overflow: auto;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      border-radius: 24px 24px 0 0;
+      background: var(--paper);
+      box-shadow: 0 -12px 40px rgba(47, 37, 34, 0.18);
+      transform: translateY(18px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal.is-open .modal-panel { transform: translateY(0); }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-head-text { flex: 1; min-width: 0; }
+
+    .modal-title {
+      margin: 0;
+      color: #382722;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .modal-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .modal-sub.is-complete { color: #477D5C; }
+
+    .close-btn {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .close-btn:hover {
+      border-color: var(--accent);
+      color: var(--primary);
+      background: #FFF9F6;
+    }
+
+    .close-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .result-text {
+      display: block;
+      width: 100%;
+      min-height: 260px;
+      max-height: 42vh;
+      margin-top: 14px;
+      padding: 14px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      outline: none;
+      background: #FBF6F2;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.75;
+      resize: none;
+      white-space: pre-wrap;
+    }
+
+    .result-text:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(199, 122, 107, 0.12);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-actions .primary-btn { flex: 1 1 190px; }
+    .result-actions .secondary-btn { flex: 1 1 120px; }
+
+    .result-tip {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 112px;
+      z-index: 100;
+      max-width: calc(100% - 32px);
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: #3A2925;
+      color: #FFFFFF;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 560px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        align-items: start;
+      }
+
+      .field + .field { margin-top: 0; }
+
+      .card { padding: 22px 22px 8px; }
+    }
+
+    @media (min-width: 640px) {
+      .page { padding: 30px 24px 150px; }
+
+      .modal {
+        place-items: center;
+        padding: 24px;
+      }
+
+      .modal-panel {
+        border-radius: 24px;
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .page { padding-left: 12px; padding-right: 12px; }
+      .card { padding-left: 14px; padding-right: 14px; border-radius: 20px; }
+      .chip { font-size: 13px; padding-left: 9px; padding-right: 10px; }
+      .primary-btn { padding-left: 14px; padding-right: 14px; font-size: 13.5px; }
+      .sticky-inner { padding-left: 12px; gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="eyebrow">给妈妈的生日礼物</div>
+        <button class="reset-btn" id="resetBtn" type="button">清空重填</button>
+      </div>
+
+      <h1>妈妈生日送礼<br><span>人设小问卷</span></h1>
+
+      <p class="lead">不用写作文，勾勾选选几下就好。填完点底部按钮，把结果复制到微信发给老公。</p>
+
+      <div class="hero-meta">
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          答案只保存在本机，不会上传
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          自动保存草稿
+        </span>
+      </div>
+
+      <div class="progress-card" aria-label="填写进度">
+        <div class="progress-top">
+          <span>填写进度</span>
+          <strong id="progressText">0 / 18</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </header>
+
+    <form id="questionnaire" novalidate>
+      <main id="formSections">
+        <!-- 01 基本情况 -->
+        <section class="card" data-section="basic">
+          <div class="section-head">
+            <div class="section-no">01</div>
+            <div>
+              <h2>基本情况</h2>
+              <p class="section-sub">先了解她现在的状态</p>
+            </div>
+          </div>
+
+          <div class="question" data-q="age">
+            <div class="q-head">
+              <span class="q-title">年龄段 / 这次是不是整寿</span>
+              <span class="q-hint">大概多少岁？这次是 50 / 60 / 70 大寿吗？</span>
+            </div>
+            <div class="two-col">
+              <label class="field">
+                <span class="field-label">大概年龄</span>
+                <span class="input-wrap">
+                  <input class="text-input" type="number" name="age" min="0" max="120" inputmode="numeric" placeholder="比如 56">
+                  <span class="input-unit">岁</span>
+                </span>
+              </label>
+              <div class="field">
+                <span class="field-label">这次是整寿吗</span>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="milestone" value="不是整寿"><span class="chip-mark"></span><span>不是整寿</span></label>
+                  <label class="chip"><input type="radio" name="milestone" value="50大寿"><span class="chip-mark"></span><span>50 大寿</span></label>
+                  <label class="chip"><input type="radio" name="milestone" value="60大寿"><span class="chip-mark"></span><span>60 大寿</span></label>
+                  <label class="chip"><input type="radio" name="milestone" value="70大寿"><span class="chip-mark"></span><span>70 大寿</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question" data-q="life">
+            <div class="q-head">
+              <span class="q-title">目前生活状态</span>
+              <span class="q-hint">可多选，选最符合的就行</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="life" value="退休在家"><span class="chip-mark"></span><span>退休在家</span></label>
+              <label class="chip"><input type="checkbox" name="life" value="还在上班"><span class="chip-mark"></span><span>还在上班</span></label>
+              <label class="chip"><input type="checkbox" name="life" value="帮带娃"><span class="chip-mark"></span><span>帮带娃</span></label>
+              <label class="chip"><input type="checkbox" name="life" value="经常出门玩"><span class="chip-mark"></span><span>经常出门玩</span></label>
+              <label class="chip"><input type="checkbox" name="life" value="其他" data-toggle-other="life_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="life_other" id="life_other" placeholder="其他情况，写在这里" hidden>
+          </div>
+        </section>
+
+        <!-- 02 日常爱好 -->
+        <section class="card" data-section="hobbies">
+          <div class="section-head">
+            <div class="section-no">02</div>
+            <div>
+              <h2>日常爱好</h2>
+              <p class="section-sub">平时喜欢做什么、爱吃什么</p>
+            </div>
+          </div>
+
+          <div class="question" data-q="hobbies">
+            <div class="q-head">
+              <span class="q-title">平时最爱干什么</span>
+              <span class="q-hint">可多选</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="hobbies" value="旅游拍照"><span class="chip-mark"></span><span>旅游拍照</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="散步/广场舞"><span class="chip-mark"></span><span>散步 / 广场舞</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="瑜伽/健身"><span class="chip-mark"></span><span>瑜伽 / 健身</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="追剧/听书"><span class="chip-mark"></span><span>追剧 / 听书</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="做饭/烘焙"><span class="chip-mark"></span><span>做饭 / 烘焙</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="种花/养宠"><span class="chip-mark"></span><span>种花 / 养宠</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="打麻将"><span class="chip-mark"></span><span>打麻将</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="逛街/买衣服"><span class="chip-mark"></span><span>逛街 / 买衣服</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="串门/社交"><span class="chip-mark"></span><span>串门 / 社交</span></label>
+              <label class="chip"><input type="checkbox" name="hobbies" value="其他" data-toggle-other="hobbies_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="hobbies_other" id="hobbies_other" placeholder="其他爱好，写在这里" hidden>
+          </div>
+
+          <div class="question" data-q="diet">
+            <div class="q-head">
+              <span class="q-title">饮食 / 饮品偏好</span>
+              <span class="q-hint">平时爱喝什么、爱吃什么，可多选</span>
+            </div>
+            <div class="sub-group">
+              <span class="sub-label">爱喝</span>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="drinks" value="红茶"><span class="chip-mark"></span><span>红茶</span></label>
+                <label class="chip"><input type="checkbox" name="drinks" value="绿茶"><span class="chip-mark"></span><span>绿茶</span></label>
+                <label class="chip"><input type="checkbox" name="drinks" value="花茶"><span class="chip-mark"></span><span>花茶</span></label>
+                <label class="chip"><input type="checkbox" name="drinks" value="咖啡"><span class="chip-mark"></span><span>咖啡</span></label>
+                <label class="chip"><input type="checkbox" name="drinks" value="养生茶"><span class="chip-mark"></span><span>养生茶</span></label>
+                <label class="chip"><input type="checkbox" name="drinks" value="其他" data-toggle-other="drinks_other"><span class="chip-mark"></span><span>其他</span></label>
+              </div>
+              <input class="text-input other-input" type="text" name="drinks_other" id="drinks_other" placeholder="其他爱喝的，写在这里" hidden>
+            </div>
+            <div class="sub-group">
+              <span class="sub-label">爱吃</span>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="foods" value="坚果"><span class="chip-mark"></span><span>坚果</span></label>
+                <label class="chip"><input type="checkbox" name="foods" value="糕点"><span class="chip-mark"></span><span>糕点</span></label>
+                <label class="chip"><input type="checkbox" name="foods" value="水果"><span class="chip-mark"></span><span>水果</span></label>
+                <label class="chip"><input type="checkbox" name="foods" value="其他" data-toggle-other="foods_other"><span class="chip-mark"></span><span>其他</span></label>
+              </div>
+              <input class="text-input other-input" type="text" name="foods_other" id="foods_other" placeholder="其他爱吃的，写在这里" hidden>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 审美与穿搭 -->
+        <section class="card" data-section="style">
+          <div class="section-head">
+            <div class="section-no">03</div>
+            <div>
+              <h2>审美与穿搭</h2>
+              <p class="section-sub">她喜欢什么样的东西</p>
+            </div>
+          </div>
+
+          <div class="question" data-q="style">
+            <div class="q-head">
+              <span class="q-title">穿衣风格 &amp; 喜欢的颜色</span>
+              <span class="q-hint">可多选，颜色写在下面</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="style" value="优雅大方"><span class="chip-mark"></span><span>优雅大方</span></label>
+              <label class="chip"><input type="checkbox" name="style" value="休闲舒适"><span class="chip-mark"></span><span>休闲舒适</span></label>
+              <label class="chip"><input type="checkbox" name="style" value="亮色洋气"><span class="chip-mark"></span><span>亮色洋气</span></label>
+              <label class="chip"><input type="checkbox" name="style" value="低调素雅"><span class="chip-mark"></span><span>低调素雅</span></label>
+              <label class="chip"><input type="checkbox" name="style" value="其他" data-toggle-other="style_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="style_other" id="style_other" placeholder="其他风格，写在这里" hidden>
+            <input class="text-input other-input" type="text" name="colors" placeholder="喜欢的颜色 / 常穿的颜色，比如：米白、豆沙粉、藏蓝">
+          </div>
+
+          <div class="question" data-q="jewelry">
+            <div class="q-head">
+              <span class="q-title">戴不戴首饰 &amp; 偏爱材质</span>
+              <span class="q-hint">可多选；如果基本不戴，点「基本不戴」就好</span>
+            </div>
+            <div class="chips" data-exclusive-group>
+              <label class="chip"><input type="checkbox" name="jewelry" value="黄金"><span class="chip-mark"></span><span>黄金</span></label>
+              <label class="chip"><input type="checkbox" name="jewelry" value="珍珠"><span class="chip-mark"></span><span>珍珠</span></label>
+              <label class="chip"><input type="checkbox" name="jewelry" value="玉石翡翠"><span class="chip-mark"></span><span>玉石翡翠</span></label>
+              <label class="chip"><input type="checkbox" name="jewelry" value="丝巾/胸针"><span class="chip-mark"></span><span>丝巾 / 胸针</span></label>
+              <label class="chip"><input type="checkbox" name="jewelry" value="手表"><span class="chip-mark"></span><span>手表</span></label>
+              <label class="chip"><input type="checkbox" name="jewelry" value="基本不戴" data-exclusive="true"><span class="chip-mark"></span><span>基本不戴</span></label>
+              <label class="chip"><input type="checkbox" name="jewelry" value="其他" data-toggle-other="jewelry_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="jewelry_other" id="jewelry_other" placeholder="其他首饰偏好，写在这里" hidden>
+          </div>
+
+          <div class="question" data-q="skincare">
+            <div class="q-head">
+              <span class="q-title">护肤 / 彩妆 / 香水习惯</span>
+              <span class="q-hint">选最接近的一项；香水、护手霜可以补充</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="skincare" value="用大牌护肤彩妆"><span class="chip-mark"></span><span>用大牌护肤彩妆</span></label>
+              <label class="chip"><input type="radio" name="skincare" value="只用基础保湿"><span class="chip-mark"></span><span>只用基础保湿</span></label>
+              <label class="chip"><input type="radio" name="skincare" value="几乎不用"><span class="chip-mark"></span><span>几乎不用</span></label>
+              <label class="chip"><input type="radio" name="skincare" value="其他" data-toggle-other="skincare_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="skincare_other" id="skincare_other" placeholder="其他护肤习惯，写在这里" hidden>
+            <input class="text-input other-input" type="text" name="scent" placeholder="爱用的香水 / 护手霜（没有可留空）">
+          </div>
+
+          <div class="question" data-q="brands">
+            <div class="q-head">
+              <span class="q-title">常用或喜欢的品牌</span>
+              <span class="q-hint">护肤、包包、衣服、家电都行；没有可留空</span>
+            </div>
+            <input class="text-input" type="text" name="brands" placeholder="比如：喜欢某牌子的丝巾、某牌子的面霜……">
+          </div>
+        </section>
+
+        <!-- 04 性格与收礼 -->
+        <section class="card" data-section="personality">
+          <div class="section-head">
+            <div class="section-no">04</div>
+            <div>
+              <h2>性格与收礼</h2>
+              <p class="section-sub">她收到什么会真的开心</p>
+            </div>
+          </div>
+
+          <div class="question" data-q="gift_style">
+            <div class="q-head">
+              <span class="q-title">收礼风格（最像哪类）</span>
+              <span class="q-hint">选最像的一项就好</span>
+            </div>
+            <div class="option-cards">
+              <label class="option-card">
+                <input type="radio" name="gift_style" value="A. 实用派">
+                <span class="option-letter">A</span>
+                <span class="option-body">
+                  <span class="option-title">实用派</span>
+                  <span class="option-desc">天天用得上最开心，华而不实会心疼钱</span>
+                </span>
+                <span class="option-check"></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="gift_style" value="B. 面子仪式感派">
+                <span class="option-letter">B</span>
+                <span class="option-body">
+                  <span class="option-title">面子 / 仪式感派</span>
+                  <span class="option-desc">包装好看、有牌子、拿出去或发朋友圈有面子</span>
+                </span>
+                <span class="option-check"></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="gift_style" value="C. 精致享受派">
+                <span class="option-letter">C</span>
+                <span class="option-body">
+                  <span class="option-title">精致享受派</span>
+                  <span class="option-desc">平时舍不得给自己买的好东西，女儿女婿买了会暗爽</span>
+                </span>
+                <span class="option-check"></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="gift_style" value="D. 嘴硬心软派">
+                <span class="option-letter">D</span>
+                <span class="option-body">
+                  <span class="option-title">嘴硬心软派</span>
+                  <span class="option-desc">嘴上说“乱花钱”，其实心里美滋滋</span>
+                </span>
+                <span class="option-check"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="question" data-q="spend">
+            <div class="q-head">
+              <span class="q-title">舍不舍得给自己花钱</span>
+              <span class="q-hint">有没有看中很久、觉得不错，但一直舍不得买的东西？</span>
+            </div>
+            <textarea class="text-input" name="spend" placeholder="比如：看上一条丝巾很久了，一直没舍得买"></textarea>
+          </div>
+
+          <div class="question" data-q="social">
+            <div class="q-head">
+              <span class="q-title">爱不爱发朋友圈晒礼物</span>
+              <span class="q-hint">选最符合的一项</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="social" value="爱拍照发朋友圈"><span class="chip-mark"></span><span>爱拍照发朋友圈</span></label>
+              <label class="chip"><input type="radio" name="social" value="偶尔发"><span class="chip-mark"></span><span>偶尔发</span></label>
+              <label class="chip"><input type="radio" name="social" value="基本不发，更看重自己用着舒服"><span class="chip-mark"></span><span>基本不发，更看重用着舒服</span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 健康与痛点 -->
+        <section class="card" data-section="health">
+          <div class="section-head">
+            <div class="section-no">05</div>
+            <div>
+              <h2>健康与痛点</h2>
+              <p class="section-sub">这些是挑贴心礼物的超级加分项</p>
+            </div>
+          </div>
+
+          <div class="question" data-q="pains">
+            <div class="q-head">
+              <span class="q-title">身体 / 生活小痛点</span>
+              <span class="q-hint">可多选，平时常念叨的都可以勾上</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="pains" value="睡眠浅"><span class="chip-mark"></span><span>睡眠浅</span></label>
+              <label class="chip"><input type="checkbox" name="pains" value="肩颈腰累"><span class="chip-mark"></span><span>肩颈腰累</span></label>
+              <label class="chip"><input type="checkbox" name="pains" value="脚凉怕冷"><span class="chip-mark"></span><span>脚凉怕冷</span></label>
+              <label class="chip"><input type="checkbox" name="pains" value="手干"><span class="chip-mark"></span><span>手干</span></label>
+              <label class="chip"><input type="checkbox" name="pains" value="眼睛累"><span class="chip-mark"></span><span>眼睛累</span></label>
+              <label class="chip"><input type="checkbox" name="pains" value="做家务费劲"><span class="chip-mark"></span><span>做家务费劲</span></label>
+              <label class="chip"><input type="checkbox" name="pains" value="其他" data-toggle-other="pains_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="pains_other" id="pains_other" placeholder="其他小痛点，写在这里" hidden>
+          </div>
+
+          <div class="question" data-q="taboos">
+            <div class="q-head">
+              <span class="q-title">忌口 / 过敏 / 忌讳</span>
+              <span class="q-hint">可多选，送礼前一定要避开这些</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="taboos" value="控糖"><span class="chip-mark"></span><span>控糖</span></label>
+              <label class="chip"><input type="checkbox" name="taboos" value="三高"><span class="chip-mark"></span><span>三高</span></label>
+              <label class="chip"><input type="checkbox" name="taboos" value="不喝茶/咖啡"><span class="chip-mark"></span><span>不喝茶 / 咖啡</span></label>
+              <label class="chip"><input type="checkbox" name="taboos" value="香精过敏"><span class="chip-mark"></span><span>香精过敏</span></label>
+              <label class="chip"><input type="checkbox" name="taboos" value="金属过敏"><span class="chip-mark"></span><span>金属过敏</span></label>
+              <label class="chip"><input type="checkbox" name="taboos" value="忌送钟表/鞋/伞"><span class="chip-mark"></span><span>忌送钟表 / 鞋 / 伞</span></label>
+              <label class="chip"><input type="checkbox" name="taboos" value="其他" data-toggle-other="taboos_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="taboos_other" id="taboos_other" placeholder="其他忌口或忌讳，写在这里" hidden>
+          </div>
+        </section>
+
+        <!-- 06 线索与雷区 -->
+        <section class="card" data-section="clues">
+          <div class="section-head">
+            <div class="section-no">06</div>
+            <div>
+              <h2>线索与雷区</h2>
+              <p class="section-sub">帮老公抓准喜好、少踩坑</p>
+            </div>
+          </div>
+
+          <div class="question" data-q="recent">
+            <div class="q-head">
+              <span class="q-title">最近念叨想买 / 近期计划</span>
+              <span class="q-hint">最近说缺什么、想买什么？近期要旅游、换季或有什么安排？</span>
+            </div>
+            <textarea class="text-input" name="recent" placeholder="比如：最近说想换个轻便的保温杯；下个月准备去云南玩"></textarea>
+          </div>
+
+          <div class="question" data-q="favorite_gift">
+            <div class="q-head">
+              <span class="q-title">以前最喜欢的礼物</span>
+              <span class="q-hint">收到最开心、一直在用或常夸的礼物是什么？</span>
+            </div>
+            <textarea class="text-input" name="favorite_gift" placeholder="比如：前年送的那条羊绒围巾，她冬天天天戴"></textarea>
+          </div>
+
+          <div class="question" data-q="avoid">
+            <div class="q-head">
+              <span class="q-title">绝对雷区（避坑）</span>
+              <span class="q-hint">送过压箱底的、被吐槽过的，或明确说过“千万别买”的</span>
+            </div>
+            <textarea class="text-input" name="avoid" placeholder="比如：不要送香水，她嫌味道冲；不要买太复杂的家电"></textarea>
+          </div>
+        </section>
+
+        <!-- 07 老公补充 -->
+        <section class="card" data-section="husband">
+          <div class="section-head">
+            <div class="section-no">07</div>
+            <div>
+              <h2>老公补充</h2>
+              <p class="section-sub">最后两题，老公自己填就好</p>
+            </div>
+          </div>
+
+          <div class="section-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>
+            <span>老婆填完上面就可以发了；预算和生日日期让老公自己补，或者一起商量。</span>
+          </div>
+
+          <div class="question" data-q="budget">
+            <div class="q-head">
+              <span class="q-title">预算区间</span>
+              <span class="q-hint">选一个大概范围就行</span>
+            </div>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="500以内"><span class="chip-mark"></span><span>500 以内</span></label>
+              <label class="chip"><input type="radio" name="budget" value="500-1000"><span class="chip-mark"></span><span>500–1000</span></label>
+              <label class="chip"><input type="radio" name="budget" value="1000-3000"><span class="chip-mark"></span><span>1000–3000</span></label>
+              <label class="chip"><input type="radio" name="budget" value="3000-5000"><span class="chip-mark"></span><span>3000–5000</span></label>
+              <label class="chip"><input type="radio" name="budget" value="5000+"><span class="chip-mark"></span><span>5000+</span></label>
+              <label class="chip"><input type="radio" name="budget" value="其他" data-toggle-other="budget_other"><span class="chip-mark"></span><span>其他</span></label>
+            </div>
+            <input class="text-input other-input" type="text" name="budget_other" id="budget_other" placeholder="大概金额或想法，写在这里" hidden>
+          </div>
+
+          <div class="question" data-q="birthday">
+            <div class="q-head">
+              <span class="q-title">生日日期 / 还剩几天</span>
+              <span class="q-hint">选下一次过生日的日期，下面会自动算还剩几天</span>
+            </div>
+            <div class="date-row">
+              <input class="text-input" type="date" name="birthday" aria-label="生日日期">
+              <span class="date-countdown" id="birthdayCountdown">选好日期后会自动算出还有几天</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </form>
+
+    <p class="bottom-note">填完记得点下面的按钮，把结果复制到微信发给老公。<br>草稿会自动保存在这台设备上，刷新页面也不会丢。</p>
+  </div>
+
+  <div class="sticky-bar" aria-label="填写完成">
+    <div class="sticky-inner">
+      <div class="sticky-progress">
+        <strong id="stickyProgress">已填 0 / 18</strong>
+        <span>自动保存草稿</span>
+      </div>
+      <button class="primary-btn" id="openResultBtn" type="button">填好了，生成给老公</button>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-head-text">
+          <h3 class="modal-title" id="modalTitle">填好啦，把这段发给老公</h3>
+          <p class="modal-sub" id="resultMeta">点击复制，再去微信粘贴就行</p>
+        </div>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <textarea class="result-text" id="resultText" readonly aria-label="填写结果"></textarea>
+
+      <div class="result-actions">
+        <button class="primary-btn" id="copyBtn" type="button">复制填写结果</button>
+        <button class="secondary-btn" id="downloadBtn" type="button">下载 TXT</button>
+      </div>
+
+      <p class="result-tip" id="resultTip">复制后打开微信，粘贴发给老公就好。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'mom-birthday-questionnaire-v1';
+      var form = document.getElementById('questionnaire');
+      var questionEls = Array.prototype.slice.call(document.querySelectorAll('.question'));
+      var totalQuestions = questionEls.length;
+
+      var progressText = document.getElementById('progressText');
+      var progressBar = document.getElementById('progressBar');
+      var stickyProgress = document.getElementById('stickyProgress');
+      var birthdayInput = form.querySelector('input[name="birthday"]');
+      var birthdayCountdown = document.getElementById('birthdayCountdown');
+
+      var resultModal = document.getElementById('resultModal');
+      var resultText = document.getElementById('resultText');
+      var resultMeta = document.getElementById('resultMeta');
+      var copyBtn = document.getElementById('copyBtn');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var openResultBtn = document.getElementById('openResultBtn');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+      var resetBtn = document.getElementById('resetBtn');
+      var toast = document.getElementById('toast');
+
+      var OTHER_INPUTS = {
+        life: 'life_other',
+        hobbies: 'hobbies_other',
+        drinks: 'drinks_other',
+        foods: 'foods_other',
+        style: 'style_other',
+        jewelry: 'jewelry_other',
+        skincare: 'skincare_other',
+        pains: 'pains_other',
+        taboos: 'taboos_other',
+        budget: 'budget_other'
+      };
+
+      var SECTION_TITLES = {
+        basic: '基本情况',
+        hobbies: '日常爱好',
+        style: '审美与穿搭',
+        personality: '性格与收礼',
+        health: '健康与痛点',
+        clues: '线索与雷区',
+        husband: '老公补充'
+      };
+
+      var saveTimer = null;
+      var toastTimer = null;
+
+      function $(selector, root) {
+        return (root || document).querySelector(selector);
+      }
+
+      function $$(selector, root) {
+        return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+      }
+
+      function getValue(name) {
+        var el = form.elements[name];
+        return el && typeof el.value === 'string' ? el.value.trim() : '';
+      }
+
+      function getChecked(name) {
+        return $$('input[name="' + name + '"]:checked', form).map(function (input) {
+          return input.value;
+        });
+      }
+
+      function choiceText(name) {
+        var values = getChecked(name);
+        var otherId = OTHER_INPUTS[name];
+        var otherValue = otherId ? getValue(otherId) : '';
+        return values.map(function (value) {
+          if (value === '其他' && otherValue) return '其他：' + otherValue;
+          return value;
+        }).join('、');
+      }
+
+      function isQuestionAnswered(questionEl) {
+        var inputs = $$('input, textarea', questionEl);
+        return inputs.some(function (el) {
+          if (el.type === 'hidden') return false;
+          if (el.hidden || el.closest('[hidden]')) return false;
+          if (el.type === 'checkbox' || el.type === 'radio') return el.checked;
+          return el.value.trim() !== '';
+        });
+      }
+
+      function countAnswered() {
+        return questionEls.filter(isQuestionAnswered).length;
+      }
+
+      function updateProgress() {
+        var answered = countAnswered();
+        var percent = totalQuestions ? Math.round((answered / totalQuestions) * 100) : 0;
+
+        progressText.textContent = answered + ' / ' + totalQuestions;
+        progressBar.style.width = percent + '%';
+        stickyProgress.textContent = answered === 0 ? '已填 0 / ' + totalQuestions : '已填 ' + answered + ' / ' + totalQuestions;
+        progressText.classList.toggle('is-complete', answered === totalQuestions);
+      }
+
+      function updateVisualStates() {
+        $$('.chip, .option-card', form).forEach(function (label) {
+          var input = label.querySelector('input');
+          if (!input) return;
+          label.classList.toggle('is-checked', input.checked);
+        });
+      }
+
+      function syncOtherInputs() {
+        $$('[data-toggle-other]', form).forEach(function (control) {
+          var target = document.getElementById(control.getAttribute('data-toggle-other'));
+          if (!target) return;
+          var show = control.checked;
+          target.hidden = !show;
+        });
+      }
+
+      function handleExclusiveCheckbox(checkbox) {
+        if (checkbox.type !== 'checkbox' || !checkbox.checked) return;
+        var group = checkbox.closest('[data-exclusive-group]');
+        if (!group) return;
+
+        var all = $$('input[type="checkbox"]', group);
+        if (checkbox.getAttribute('data-exclusive') === 'true') {
+          all.forEach(function (item) {
+            if (item !== checkbox) item.checked = false;
+          });
+        } else {
+          all.forEach(function (item) {
+            if (item.getAttribute('data-exclusive') === 'true') item.checked = false;
+          });
+        }
+      }
+
+      function toISO(date) {
+        var y = date.getFullYear();
+        var m = String(date.getMonth() + 1).padStart(2, '0');
+        var d = String(date.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function parseDate(iso) {
+        var parts = iso.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function daysUntil(iso) {
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var target = parseDate(iso);
+        target.setHours(0, 0, 0, 0);
+        return Math.round((target - today) / 86400000);
+      }
+
+      function formatDate(iso) {
+        try {
+          var date = parseDate(iso);
+          var datePart = new Intl.DateTimeFormat('zh-CN', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          }).format(date);
+          var weekday = new Intl.DateTimeFormat('zh-CN', { weekday: 'short' }).format(date);
+          return datePart + ' ' + weekday;
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function updateBirthdayCountdown() {
+        if (!birthdayInput || !birthdayCountdown) return;
+        var val = birthdayInput.value;
+        if (!val) {
+          birthdayCountdown.textContent = '选好日期后会自动算出还有几天';
+          birthdayCountdown.classList.remove('is-active');
+          return;
+        }
+
+        var diff = daysUntil(val);
+        if (diff === 0) {
+          birthdayCountdown.textContent = '就是今天！';
+          birthdayCountdown.classList.add('is-active');
+        } else if (diff > 0) {
+          birthdayCountdown.textContent = '距离生日还有 ' + diff + ' 天';
+          birthdayCountdown.classList.add('is-active');
+        } else {
+          birthdayCountdown.textContent = '这个日期已经过去了，确认一下年份？';
+          birthdayCountdown.classList.add('is-active');
+        }
+      }
+
+      function serializeForm() {
+        var data = {};
+        $$('input[name], textarea[name]', form).forEach(function (el) {
+          if (!el.name) return;
+
+          if (el.type === 'checkbox') {
+            if (!Array.isArray(data[el.name])) data[el.name] = [];
+            if (el.checked) data[el.name].push(el.value);
+          } else if (el.type === 'radio') {
+            if (el.checked) data[el.name] = el.value;
+          } else {
+            data[el.name] = el.value;
+          }
+        });
+        return data;
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeForm()));
+        } catch (e) {
+          // localStorage may be unavailable in private mode; the form still works.
+        }
+      }
+
+      function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveDraft, 250);
+      }
+
+      function restoreDraft() {
+        var raw = null;
+        try {
+          raw = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {
+          return false;
+        }
+        if (!raw) return false;
+
+        var data;
+        try {
+          data = JSON.parse(raw);
+        } catch (e) {
+          return false;
+        }
+        if (!data || typeof data !== 'object') return false;
+
+        $$('input[type="checkbox"]', form).forEach(function (el) {
+          var list = data[el.name];
+          el.checked = Array.isArray(list) && list.indexOf(el.value) !== -1;
+        });
+
+        $$('input[type="radio"]', form).forEach(function (el) {
+          el.checked = data[el.name] === el.value;
+        });
+
+        $$('input:not([type="checkbox"]):not([type="radio"]), textarea', form).forEach(function (el) {
+          if (!el.name) return;
+          if (Object.prototype.hasOwnProperty.call(data, el.name)) {
+            el.value = data[el.name] == null ? '' : String(data[el.name]);
+          }
+        });
+
+        return true;
+      }
+
+      function handleFormChange() {
+        updateVisualStates();
+        syncOtherInputs();
+        updateProgress();
+        updateBirthdayCountdown();
+        scheduleSave();
+      }
+
+      function addItem(groups, sectionKey, label, value) {
+        if (!value) return;
+        if (!groups[sectionKey]) groups[sectionKey] = [];
+        groups[sectionKey].push({ label: label, value: value });
+      }
+
+      function buildSummary() {
+        var groups = {};
+
+        // 01 基本情况
+        var age = getValue('age');
+        var milestone = choiceText('milestone');
+        var basicParts = [];
+        if (age) basicParts.push(age + ' 岁');
+        if (milestone) basicParts.push(milestone);
+        addItem(groups, 'basic', '年龄 / 整寿', basicParts.join('，'));
+        addItem(groups, 'basic', '生活状态', choiceText('life'));
+
+        // 02 日常爱好
+        addItem(groups, 'hobbies', '平时最爱干什么', choiceText('hobbies'));
+        var drinks = choiceText('drinks');
+        var foods = choiceText('foods');
+        var dietParts = [];
+        if (drinks) dietParts.push('爱喝：' + drinks);
+        if (foods) dietParts.push('爱吃：' + foods);
+        addItem(groups, 'hobbies', '饮食 / 饮品偏好', dietParts.join('；'));
+
+        // 03 审美与穿搭
+        var style = choiceText('style');
+        var colors = getValue('colors');
+        var styleParts = [];
+        if (style) styleParts.push(style);
+        if (colors) styleParts.push('喜欢颜色：' + colors);
+        addItem(groups, 'style', '穿衣风格 & 喜欢的颜色', styleParts.join('；'));
+        addItem(groups, 'style', '戴不戴首饰 & 偏爱材质', choiceText('jewelry'));
+        var skincare = choiceText('skincare');
+        var scent = getValue('scent');
+        var skincareParts = [];
+        if (skincare) skincareParts.push(skincare);
+        if (scent) skincareParts.push('香水 / 护手霜：' + scent);
+        addItem(groups, 'style', '护肤 / 彩妆 / 香水习惯', skincareParts.join('；'));
+        addItem(groups, 'style', '常用或喜欢的品牌', getValue('brands'));
+
+        // 04 性格与收礼
+        addItem(groups, 'personality', '收礼风格', choiceText('gift_style'));
+        addItem(groups, 'personality', '舍不舍得给自己花钱', getValue('spend'));
+        addItem(groups, 'personality', '爱不爱发朋友圈晒礼物', choiceText('social'));
+
+        // 05 健康与痛点
+        addItem(groups, 'health', '身体 / 生活小痛点', choiceText('pains'));
+        addItem(groups, 'health', '忌口 / 过敏 / 忌讳', choiceText('taboos'));
+
+        // 06 线索与雷区
+        addItem(groups, 'clues', '最近念叨想买 / 近期计划', getValue('recent'));
+        addItem(groups, 'clues', '以前最喜欢的礼物', getValue('favorite_gift'));
+        addItem(groups, 'clues', '绝对雷区（避坑）', getValue('avoid'));
+
+        // 07 老公补充
+        addItem(groups, 'husband', '预算区间', choiceText('budget'));
+        var birthday = getValue('birthday');
+        if (birthday) {
+          var diff = daysUntil(birthday);
+          var dateText = formatDate(birthday);
+          if (diff > 0) dateText += '（还有 ' + diff + ' 天）';
+          else if (diff === 0) dateText += '（就是今天）';
+          else dateText += '（这个日期已经过去了，请确认年份）';
+          addItem(groups, 'husband', '生日日期 / 还剩几天', dateText);
+        }
+
+        var lines = ['【妈妈生日送礼 · 人设问卷】', ''];
+        Object.keys(SECTION_TITLES).forEach(function (sectionKey) {
+          var items = groups[sectionKey];
+          if (!items || !items.length) return;
+          lines.push('■ ' + SECTION_TITLES[sectionKey]);
+          items.forEach(function (item) {
+            lines.push('· ' + item.label + '：' + item.value);
+          });
+          lines.push('');
+        });
+
+        var answered = countAnswered();
+        if (answered < totalQuestions) {
+          lines.push('（还有 ' + (totalQuestions - answered) + ' 题没填）');
+        }
+
+        return lines.join('\n').trim();
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function openResultModal() {
+        var answered = countAnswered();
+        var text = buildSummary();
+
+        if (answered === 0) {
+          resultText.value = '还没有填写内容～\n\n先勾选或写几题，再点「填好了，生成给老公」。';
+          resultMeta.textContent = '先填几题，再生成结果给老公';
+          resultMeta.classList.remove('is-complete');
+          copyBtn.disabled = true;
+          downloadBtn.disabled = true;
+        } else {
+          resultText.value = text;
+          var remaining = totalQuestions - answered;
+          if (remaining > 0) {
+            resultMeta.textContent = '还有 ' + remaining + ' 题没填，现在也可以直接复制';
+            resultMeta.classList.remove('is-complete');
+          } else {
+            resultMeta.textContent = '18 题全部填完啦，真棒！';
+            resultMeta.classList.add('is-complete');
+          }
+          copyBtn.disabled = false;
+          downloadBtn.disabled = false;
+          copyBtn.textContent = '复制填写结果';
+          copyBtn.classList.remove('is-copied');
+        }
+
+        resultModal.hidden = false;
+        document.body.classList.add('modal-open');
+
+        requestAnimationFrame(function () {
+          resultModal.classList.add('is-open');
+          if (!copyBtn.disabled) {
+            setTimeout(function () { copyBtn.focus(); }, 250);
+          } else {
+            setTimeout(function () { closeModalBtn.focus(); }, 250);
+          }
+        });
+      }
+
+      function closeResultModal() {
+        if (resultModal.hidden) return;
+        resultModal.classList.remove('is-open');
+        document.body.classList.remove('modal-open');
+        setTimeout(function () {
+          resultModal.hidden = true;
+          openResultBtn.focus();
+        }, 200);
+      }
+
+      function fallbackCopy(text) {
+        var temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.top = '-1000px';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        temp.setSelectionRange(0, temp.value.length);
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+        if (!ok) throw new Error('copy failed');
+      }
+
+      function copyResult() {
+        var text = resultText.value;
+        if (!text) return;
+
+        function onCopied() {
+          copyBtn.textContent = '已复制，去微信粘贴吧';
+          copyBtn.classList.add('is-copied');
+          showToast('已复制，去微信粘贴给老公就行');
+          setTimeout(function () {
+            if (!resultModal.hidden) {
+              copyBtn.textContent = '复制填写结果';
+              copyBtn.classList.remove('is-copied');
+            }
+          }, 3000);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onCopied).catch(function () {
+            try {
+              fallbackCopy(text);
+              onCopied();
+            } catch (e) {
+              resultText.focus();
+              resultText.select();
+              showToast('复制失败，已选中文字，请长按或按 Ctrl+C 复制');
+            }
+          });
+        } else {
+          try {
+            fallbackCopy(text);
+            onCopied();
+          } catch (e) {
+            resultText.focus();
+            resultText.select();
+            showToast('复制失败，已选中文字，请长按或按 Ctrl+C 复制');
+          }
+        }
+      }
+
+      function downloadTxt() {
+        var text = resultText.value;
+        if (!text) return;
+        var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '妈妈生日送礼问卷-填写结果.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+        showToast('已开始下载 TXT 文件');
+      }
+
+      // Set the date picker minimum to today (next birthday date).
+      if (birthdayInput) {
+        birthdayInput.min = toISO(new Date());
+      }
+
+      // Events
+      form.addEventListener('change', function (event) {
+        var target = event.target;
+        if (target && target.type === 'checkbox') {
+          handleExclusiveCheckbox(target);
+        }
+        handleFormChange();
+      });
+
+      form.addEventListener('input', function () {
+        handleFormChange();
+      });
+
+      openResultBtn.addEventListener('click', openResultModal);
+      closeModalBtn.addEventListener('click', closeResultModal);
+      copyBtn.addEventListener('click', copyResult);
+      downloadBtn.addEventListener('click', downloadTxt);
+
+      resultModal.addEventListener('click', function (event) {
+        if (event.target === resultModal) closeResultModal();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !resultModal.hidden) closeResultModal();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        if (!window.confirm('确定清空所有填写内容吗？')) return;
+        form.reset();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        updateVisualStates();
+        syncOtherInputs();
+        updateProgress();
+        updateBirthdayCountdown();
+        showToast('已清空，可以重新填写');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Init
+      var restored = restoreDraft();
+      updateVisualStates();
+      syncOtherInputs();
+      updateProgress();
+      updateBirthdayCountdown();
+
+      if (restored) {
+        setTimeout(function () {
+          showToast('已恢复上次填写的内容');
+        }, 450);
+      }
+    })();
+  </script>
+</body>
+</html>
